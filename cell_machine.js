@@ -1,4 +1,4 @@
-// Mod de Cell Machine para Sandboxels (Versión con recarga de interfaz)
+// Mod de Cell Machine para Sandboxels (en categoría Machines)
 
 function pushLine(x, y, dx, dy) {
     let targetX = x + dx;
@@ -38,7 +38,7 @@ function pushLine(x, y, dx, dy) {
 elements.cm_mover = {
     color: "#3b82f6",
     behavior: behaviors.WALL,
-    category: "Cell Machine",
+    category: "machines",
     state: "solid",
     tick: function(pixel) {
         if (pixel.movedTick === pixelTicks) return;
@@ -52,7 +52,7 @@ elements.cm_mover = {
 elements.cm_generator = {
     color: "#22c55e",
     behavior: behaviors.WALL,
-    category: "Cell Machine",
+    category: "machines",
     state: "solid",
     tick: function(pixel) {
         let sourceX = pixel.x - 1;
@@ -67,14 +67,18 @@ elements.cm_generator = {
     }
 };
 
-elements.cm_push = { color: "#eab308", behavior: behaviors.WALL, category: "Cell Machine", state: "solid" };
-elements.cm_slide = { color: "#f97316", behavior: behaviors.WALL, category: "Cell Machine", state: "solid" };
-elements.cm_wall = { color: "#64748b", behavior: behaviors.WALL, category: "Cell Machine", state: "solid" };
-elements.cm_enemy = { color: "#ef4444", behavior: behaviors.WALL, category: "Cell Machine", state: "solid" };
-elements.cm_trash = { color: "#a855f7", behavior: behaviors.WALL, category: "Cell Machine", state: "solid" };
+elements.cm_push = { color: "#eab308", behavior: behaviors.WALL, category: "machines", state: "solid" };
+elements.cm_slide = { color: "#f97316", behavior: behaviors.WALL, category: "machines", state: "solid" };
+elements.cm_wall = { color: "#64748b", behavior: behaviors.WALL, category: "machines", state: "solid" };
+elements.cm_enemy = { color: "#ef4444", behavior: behaviors.WALL, category: "machines", state: "solid" };
+elements.cm_trash = { color: "#a855f7", behavior: behaviors.WALL, category: "machines", state: "solid" };
 
-// Fuerza a Sandboxels a crear el botón de la categoría en pantalla
-if (typeof createCategoryButton === "function") {
-    createCategoryButton("Cell Machine");
-    selectCategory("Cell Machine");
+// Si se pega en la consola con el juego ya abierto, crea los botones en Machines al instante
+if (typeof createElementButton === "function") {
+    ["cm_mover", "cm_generator", "cm_push", "cm_slide", "cm_wall", "cm_enemy", "cm_trash"].forEach(el => {
+        if (!document.getElementById("elementButton-" + el)) {
+            createElementButton(el);
+        }
+    });
+    selectCategory("machines");
 }
